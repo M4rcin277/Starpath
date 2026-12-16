@@ -3,3 +3,19 @@ CLAUDE.md
 ROADMAPA.md
 NAUKA.md
 docs/
+
+# Python
+.venv/
+__pycache__/
+
+# Database
+*.db
+
+# Secrets
+.env
+
+# Frontend
+node_modules/
+
+# Editor
+.vscode/
