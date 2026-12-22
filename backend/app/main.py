@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app import models 
 from app.config import CORS_ORIGINS
 from app.database import Base, engine
+from app.error_handlers import register_error_handlers
 from app.routers import goals
 
 
@@ -28,6 +29,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+register_error_handlers(app)
 
 app.include_router(goals.router)
 

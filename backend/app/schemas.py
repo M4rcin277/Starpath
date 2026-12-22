@@ -1,10 +1,17 @@
 from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic_core import PydanticCustomError
 
 from app.models import DEFAULT_GOAL_COLOR, GoalStatus
 
 HEX_COLOR = r"^#[0-9A-Fa-f]{6}$"
+
+
+class ErrorResponse(BaseModel):
+    code: str
+    message: str
+    fields: dict[str, str] = {}
 
 
 class GoalCreate(BaseModel):
@@ -26,7 +33,7 @@ class GoalUpdate(BaseModel):
     def not_null(cls, value):
         # Te pola są wymagane w bazie, więc jawny null kończy się błędem 422.
         if value is None:
-            raise ValueError("cannot be null")
+            raise PydanticCustomError("not_null", "Field cannot be null")
         return value
 
 
