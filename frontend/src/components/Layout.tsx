@@ -6,7 +6,7 @@ function Layout() {
     <>
       <NavBar />
       <main className="page">
-        {/* The page matching the current URL is rendered here */}
+        {/* Tu router wstawia ekran pasujący do adresu */}
         <Outlet />
       </main>
     </>

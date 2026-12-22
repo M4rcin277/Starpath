@@ -1,29 +1,25 @@
-import os
-from collections.abc import Iterator
+from collections.abc import AsyncGenerator
 from typing import Annotated
 
 from fastapi import Depends
-from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase
 
-# Read from the environment so the database can change without touching code.
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./organizer.db")
+from app.config import DATABASE_URL
 
-# SQLite allows one thread per connection by default; FastAPI uses a thread pool.
-connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+engine = create_async_engine(DATABASE_URL)
 
-engine = create_engine(DATABASE_URL, connect_args=connect_args)
-SessionLocal = sessionmaker(bind=engine, autoflush=False)
+# Po commicie obiekty zachowują wczytane dane, więc nie trzeba ich ponownie pobierać z bazy.
+SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 
 class Base(DeclarativeBase):
     pass
 
 
-def get_db() -> Iterator[Session]:
-    """One database session per request, closed automatically afterwards."""
-    with SessionLocal() as db:
+async def get_db() -> AsyncGenerator[AsyncSession]:
+    async with SessionLocal() as db:
         yield db
 
 
-DbSession = Annotated[Session, Depends(get_db)]
+DbSession = Annotated[AsyncSession, Depends(get_db)]

@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router'
 
 function GoalPage() {
-  // Reads :goalId from the URL, e.g. /goals/7 -> "7"
   const { goalId } = useParams()
 
   return (
