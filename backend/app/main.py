@@ -1,7 +1,7 @@
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import models 
@@ -32,9 +32,15 @@ app.add_middleware(
 
 register_error_handlers(app)
 
-app.include_router(goals.router)
+# Wszystkie endpointy API pod /api, żeby nie mieszały się z adresami ekranów frontendu.
+api_router = APIRouter(prefix="/api")
 
 
-@app.get("/health", tags=["system"])
+@api_router.get("/health", tags=["system"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+api_router.include_router(goals.router)
+
+app.include_router(api_router)
