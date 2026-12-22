@@ -45,4 +45,51 @@ a {
 
 .page {
   padding: 1rem 2rem;
+  max-width: 48rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.muted {
+  opacity: 0.6;
+}
+
+.error {
+  color: #d08c8c;
+}
+
+.goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.goal-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.75rem;
+  background-color: rgba(237, 230, 216, 0.05);
+  text-decoration: none;
+}
+
+.goal-card:hover {
+  background-color: rgba(237, 230, 216, 0.1);
+}
+
+.goal-card--done,
+.goal-card--archived {
+  opacity: 0.5;
+}
+
+.goal-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
 }
