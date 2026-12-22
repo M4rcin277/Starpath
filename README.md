@@ -27,10 +27,12 @@ Każdy zrobiony krok jest w aplikacji pokazywany jako gwiazda, a każdy cel ma s
 ## Funkcje
 
 Gotowe:
-- na razie nic, projekt jest na etapie przygotowania środowiska
+- API celów: dodawanie, lista, podgląd, zmiana, usuwanie, sprawdzanie poprawności danych
+- szkielet frontendu: nawigacja między ekranami Dziś, Skrzynka i Cele
 
 W planach:
-- cele i kroki, odhaczanie, procent postępu
+- ekran celów połączony z API
+- kroki celu, odhaczanie, procent postępu
 - skrzynka pomysłów
 - ekran „Dziś” z listą kroków na dziś
 - tarcza dnia z blokami czasu i sprawdzaniem kolizji
@@ -49,7 +51,7 @@ Możliwa rozbudowa:
 
 - Backend: Python, FastAPI, SQLAlchemy, Pydantic
 - Baza danych: SQLite, później PostgreSQL
-- Frontend: React, Vite
+- Frontend: React, TypeScript, Vite, React Router
 - Testy i jakość kodu (później): pytest, Ruff, GitHub Actions
 
 ## Architektura
@@ -68,11 +70,13 @@ Kilka decyzji i ich powody:
 - Jeden backend zamiast wielu serwisów, bo przy tej skali to najprostsze rozwiązanie.
 - SQLite na początek, bo to jeden plik i nie wymaga instalacji. PostgreSQL dopiero wtedy, gdy będzie potrzebny.
 - Najpierw wersja dla jednego użytkownika, konta dochodzą później.
+- Frontend jako aplikacja jednostronicowa (SPA) w Vite, a nie Next.js, bo backend jest osobny i strona nie potrzebuje renderowania po stronie serwera.
+- Każdą funkcję buduję od bazy po ekran, zanim zacznę następną.
 
 ## Plan rozwoju
 
-1. Backend: cele, kroki, pomysły, REST API (obecny etap)
-2. Frontend: ekrany Dziś, Skrzynka, Cele
+1. Podstawy: API celów, projekt frontendu, nawigacja (gotowe)
+2. Cele, kroki, pomysły i ekran Dziś, każde od bazy po ekran (obecny etap)
 3. Plan dnia: tarcza zegara, kolizje bloków, prognoza, tryb skupienia
 4. Testy, linter, automatyczne sprawdzanie i pierwsza wersja online
 5. PostgreSQL, migracje, widok tygodnia i statystyki
@@ -92,11 +96,12 @@ python -m venv .venv
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
-Dokumentacja API będzie pod adresem http://127.0.0.1:8000/docs
+Dokumentacja API: http://127.0.0.1:8000/docs
 
-Frontend (od etapu 2):
+Frontend:
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+Aplikacja: http://localhost:5173

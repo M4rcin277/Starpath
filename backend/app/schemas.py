@@ -1,27 +1,20 @@
 from datetime import date, datetime
-from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.models import DEFAULT_GOAL_COLOR, GoalStatus
+
 HEX_COLOR = r"^#[0-9A-Fa-f]{6}$"
-
-
-class GoalStatus(StrEnum):
-    ACTIVE = "active"
-    DONE = "done"
-    ARCHIVED = "archived"
 
 
 class GoalCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
     description: str | None = None
     deadline: date | None = None
-    color: str = Field(default="#8FB39A", pattern=HEX_COLOR)
+    color: str = Field(default=DEFAULT_GOAL_COLOR, pattern=HEX_COLOR)
 
 
 class GoalUpdate(BaseModel):
-    """All fields optional: PATCH changes only what was sent."""
-
     title: str | None = Field(default=None, min_length=1, max_length=200)
     description: str | None = None
     deadline: date | None = None
@@ -31,7 +24,7 @@ class GoalUpdate(BaseModel):
     @field_validator("title", "color", "status")
     @classmethod
     def not_null(cls, value):
-        # These columns are required, so an explicit null is rejected (422).
+        # Te pola są wymagane w bazie, więc jawny null kończy się błędem 422.
         if value is None:
             raise ValueError("cannot be null")
         return value

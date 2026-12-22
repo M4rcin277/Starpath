@@ -5,7 +5,7 @@ function GoalsPage() {
     <section>
       <h1>Cele</h1>
       <p>Tu będzie lista celów i formularz nowego celu.</p>
-      {/* Temporary link to check the detail route */}
+      {/* Tymczasowy link do sprawdzenia strony celu */}
       <Link to="/goals/1">Przykładowy cel</Link>
     </section>
   )

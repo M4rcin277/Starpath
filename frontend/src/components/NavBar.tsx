@@ -11,7 +11,7 @@ function NavBar() {
     <nav className="navbar">
       <span className="navbar-logo">organizator</span>
       {links.map((link) => (
-        // NavLink adds the "active" class when its URL is the current one
+        // NavLink dodaje klasę "active", gdy jego adres jest aktualny
         <NavLink key={link.to} to={link.to} end={link.to === '/'}>
           {link.label}
         </NavLink>
