@@ -1,0 +1,48 @@
+:root {
+  --bg: #1e1b18;
+  --text: #ede6d8;
+  --accent: #e8a54b;
+
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+}
+
+.navbar-logo {
+  font-weight: 700;
+}
+
+.navbar a {
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+.navbar a.active {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.page {
+  padding: 1rem 2rem;
+}
