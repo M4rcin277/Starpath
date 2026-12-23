@@ -1,9 +1,25 @@
+import Dot from '../components/Dot'
+import ProgressBars from '../components/ProgressBars'
+import Section from '../components/Section'
+import styles from './TodayPage.module.css'
+
 function TodayPage() {
   return (
-    <section>
+    <div className={styles.page}>
       <h1>Dziś</h1>
-      <p>Tu będą kroki na dziś, postęp celów i pole szybkiego pomysłu.</p>
-    </section>
+      <ProgressBars done={2} total={5} />
+
+      <div className={styles.today}>
+        <Section title="Na dziś">
+          <p>
+            <Dot done /> Routing
+          </p>
+          <p>
+            <Dot /> Testy w pytest
+          </p>
+        </Section>
+      </div>
+    </div>
   )
 }
 
