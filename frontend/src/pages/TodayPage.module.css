@@ -1,9 +1,47 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 40px;
 }
 
-.today {
-  margin-top: 24px;
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.introRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 32px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Trzy kolumny jak w makiecie: zadanie, miejsce na tarczę, lista na dziś */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) 1fr minmax(0, 320px);
+  gap: 40px;
+  align-items: start;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Na węższym ekranie kolumny jedna pod drugą, bez pustego środka */
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .dial {
+    display: none;
+  }
 }

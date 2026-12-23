@@ -1,0 +1,58 @@
+// Przykładowe dane do budowy wyglądu. Znikną, gdy ekrany dostaną dane z API.
+
+export type SampleTask = {
+  id: number
+  time: string
+  title: string
+  minutes: number
+  done: boolean
+  isBreak?: boolean
+}
+
+export type SampleStep = {
+  id: number
+  title: string
+  done: boolean
+}
+
+export type SampleGoal = {
+  id: number
+  title: string
+  done: number
+  total: number
+  color: string
+  note: string
+}
+
+export const greeting = 'Dzień dobry, Kuba. Dwa zadania za Tobą, jeszcze trzy.'
+export const streakText = '12 dni z rzędu, 40 zadań od początku'
+
+export const todayTasks: SampleTask[] = [
+  { id: 1, time: '8:30', title: 'Routing', minutes: 20, done: true },
+  { id: 2, time: '9:00', title: 'Modele Pydantic', minutes: 30, done: true },
+  { id: 3, time: '9:40', title: 'Testy w pytest', minutes: 45, done: false },
+  { id: 4, time: '11:00', title: 'Słówka: podróże', minutes: 15, done: false },
+  { id: 5, time: '12:00', title: 'Obiad', minutes: 60, done: false, isBreak: true },
+  { id: 6, time: '17:00', title: 'Logowanie z JWT', minutes: 60, done: false },
+]
+
+export const currentTask = {
+  id: 3,
+  title: 'Testy w pytest',
+  goal: 'Nauka FastAPI',
+  until: '10:25',
+  timeLeft: '20:00',
+  // Ile procent czasu zadania już minęło
+  elapsedPercent: 55,
+  steps: [
+    { id: 1, title: 'Fixture z bazą testową', done: true },
+    { id: 2, title: 'Test tworzenia celu', done: true },
+    { id: 3, title: 'Test limitu 3 celów', done: false },
+    { id: 4, title: 'Test błędu 404', done: false },
+  ] as SampleStep[],
+}
+
+export const activeGoals: SampleGoal[] = [
+  { id: 1, title: 'Nauka FastAPI', done: 7, total: 12, color: '#8FB39A', note: 'Zdążysz 2 tygodnie przed terminem.' },
+  { id: 2, title: 'Angielski B2', done: 3, total: 12, color: '#D08C8C', note: '15 minut dziennie i będziesz na czas.' },
+]

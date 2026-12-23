@@ -1,0 +1,25 @@
+.goal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.soft {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.track {
+  height: 2px;
+  background-color: rgba(237, 230, 216, 0.14);
+}
+
+.fill {
+  height: 2px;
+}
