@@ -1,67 +1,50 @@
-import { useEffect, useState } from 'react'
-import { getErrorMessage, getGoals } from '../api'
-import GoalCard from '../components/GoalCard'
+import { Link } from 'react-router'
+import GoalsTable from '../components/GoalsTable'
+import Section from '../components/Section'
+import TextButton from '../components/TextButton'
 import { MAX_ACTIVE_GOALS } from '../constants'
-import type { Goal } from '../types'
+import { sampleGoals } from '../sampleData'
+import styles from './GoalsPage.module.css'
+
+const COUNT_WORDS = ['Zero', 'Jeden', 'Dwa', 'Trzy']
+
+function headline(activeCount: number) {
+  if (activeCount === 0) return 'Żadnego celu w drodze. Zacznij od jednego.'
+  if (activeCount === MAX_ACTIVE_GOALS) return 'Trzy cele w drodze. Komplet.'
+  const goalsWord = activeCount === 1 ? 'cel' : 'cele'
+  return `${COUNT_WORDS[activeCount]} ${goalsWord} w drodze, miejsce na ${activeCount === 1 ? 'dwa kolejne' : 'trzeci'}.`
+}
 
 function GoalsPage() {
-  const [goals, setGoals] = useState<Goal[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-
-  // Pusta tablica [] na końcu: kod wykona się raz, gdy ekran pojawi się na stronie.
-  useEffect(() => {
-    async function loadGoals() {
-      try {
-        setGoals(await getGoals())
-      } catch (error) {
-        setError(getErrorMessage(error))
-      } finally {
-        setLoading(false)
-      }
-    }
-    loadGoals()
-  }, [])
-
-  const activeGoals = goals.filter((goal) => goal.status === 'active')
-  const otherGoals = goals.filter((goal) => goal.status !== 'active')
-
-  if (loading) {
-    return <p className="muted">Wczytuję cele…</p>
-  }
-
-  if (error) {
-    return <p className="error">{error}</p>
-  }
+  // Na razie przykładowe dane. Cele z API wrócą razem z formularzem nowego celu (krok 2.1 C).
+  const activeGoals = sampleGoals.filter((goal) => goal.status === 'active')
+  const finishedGoals = sampleGoals.filter((goal) => goal.status !== 'active')
+  const hasRoom = activeGoals.length < MAX_ACTIVE_GOALS
 
   return (
-    <section>
-      <header className="page-header">
-        <h1>Cele</h1>
-        <span className="muted">
-          Aktywne: {activeGoals.length} z {MAX_ACTIVE_GOALS}
-        </span>
-      </header>
-
-      {goals.length === 0 && <p className="muted">Nie masz jeszcze celów.</p>}
-
-      <div className="goal-list">
-        {activeGoals.map((goal) => (
-          <GoalCard key={goal.id} goal={goal} />
-        ))}
+    <div className={styles.page}>
+      <div className={styles.intro}>
+        <h1>{headline(activeGoals.length)}</h1>
+        <p className={styles.soft}>Najwyżej trzy cele naraz, żeby żaden nie zgasł.</p>
       </div>
 
-      {otherGoals.length > 0 && (
-        <>
-          <h2>Zakończone</h2>
-          <div className="goal-list">
-            {otherGoals.map((goal) => (
-              <GoalCard key={goal.id} goal={goal} />
-            ))}
-          </div>
-        </>
+      <GoalsTable goals={activeGoals} />
+
+      {hasRoom && (
+        <div className={styles.newGoal}>
+          <TextButton accent>Nowy cel</TextButton>
+          <Link to="/inbox" className={styles.link}>
+            Wybierz pomysł ze skrzynki
+          </Link>
+        </div>
       )}
-    </section>
+
+      {finishedGoals.length > 0 && (
+        <Section title="Ukończone">
+          <GoalsTable goals={finishedGoals} />
+        </Section>
+      )}
+    </div>
   )
 }
 

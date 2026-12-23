@@ -1,4 +1,5 @@
 import type { SampleGoal } from '../sampleData'
+import ProgressLine from './ProgressLine'
 import styles from './GoalProgress.module.css'
 
 type GoalProgressProps = {
@@ -6,8 +7,6 @@ type GoalProgressProps = {
 }
 
 function GoalProgress({ goal }: GoalProgressProps) {
-  const percent = goal.total === 0 ? 0 : Math.round((goal.done / goal.total) * 100)
-
   return (
     <div className={styles.goal}>
       <div className={styles.top}>
@@ -16,9 +15,7 @@ function GoalProgress({ goal }: GoalProgressProps) {
           {goal.done} z {goal.total}
         </span>
       </div>
-      <div className={styles.track}>
-        <div className={styles.fill} style={{ width: `${percent}%`, backgroundColor: goal.color }} />
-      </div>
+      <ProgressLine done={goal.done} total={goal.total} color={goal.color} />
       <span className={styles.soft}>{goal.note}</span>
     </div>
   )

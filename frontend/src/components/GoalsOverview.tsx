@@ -15,7 +15,17 @@ function GoalsOverview({ initialGoals }: GoalsOverviewProps) {
   const [goals, setGoals] = useState(initialGoals)
 
   function addGoal(title: string) {
-    const newGoal = { id: Date.now(), title, done: 0, total: 0, color: '#8CA8D0', note: 'Dodaj pierwszy krok.' }
+    const newGoal: SampleGoal = {
+      id: Date.now(),
+      title,
+      done: 0,
+      total: 0,
+      color: '#8CA8D0',
+      note: 'Dodaj pierwszy krok.',
+      deadline: null,
+      nextStep: null,
+      status: 'active',
+    }
     setGoals([...goals, newGoal])
   }
 

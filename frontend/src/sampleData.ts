@@ -22,6 +22,9 @@ export type SampleGoal = {
   total: number
   color: string
   note: string
+  deadline: string | null
+  nextStep: string | null
+  status: 'active' | 'done' | 'archived'
 }
 
 export const greeting = 'Dzień dobry, Kuba. Dwa zadania za Tobą, jeszcze trzy.'
@@ -52,10 +55,14 @@ export const currentTask = {
   ] as SampleStep[],
 }
 
-export const activeGoals: SampleGoal[] = [
-  { id: 1, title: 'Nauka FastAPI', done: 7, total: 12, color: '#8FB39A', note: 'Zdążysz 2 tygodnie przed terminem.' },
-  { id: 2, title: 'Angielski B2', done: 3, total: 12, color: '#D08C8C', note: '15 minut dziennie i będziesz na czas.' },
+export const sampleGoals: SampleGoal[] = [
+  { id: 1, title: 'Nauka FastAPI', done: 7, total: 12, color: '#8FB39A', note: 'Zdążysz 2 tygodnie przed terminem.', deadline: '1 marca', nextStep: 'Testy w pytest', status: 'active' },
+  { id: 2, title: 'Angielski B2', done: 3, total: 12, color: '#D08C8C', note: '15 minut dziennie i będziesz na czas.', deadline: '15 czerwca', nextStep: 'Słówka: podróże', status: 'active' },
+  { id: 3, title: 'Kurs SQL', done: 10, total: 10, color: '#8CA8D0', note: 'Skończony 2 tygodnie przed terminem.', deadline: '30 listopada', nextStep: null, status: 'done' },
+  { id: 4, title: 'Codzienne bieganie', done: 4, total: 15, color: '#C8B48A', note: 'Odłożony na wiosnę.', deadline: null, nextStep: null, status: 'archived' },
 ]
+
+export const activeGoals = sampleGoals.filter((goal) => goal.status === 'active')
 
 export type SampleIdea = {
   id: number
