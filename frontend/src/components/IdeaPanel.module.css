@@ -1,0 +1,27 @@
+.muted {
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.note {
+  margin: 0 0 12px;
+  color: var(--soft);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.label {
+  margin-top: 8px;
+  color: var(--muted);
+}

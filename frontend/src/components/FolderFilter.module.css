@@ -1,0 +1,33 @@
+.folders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+}
+
+.folder,
+.active {
+  min-height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.folder:hover {
+  color: var(--text);
+}
+
+.active {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.dropTarget {
+  color: var(--accent);
+  outline: 1px dashed var(--accent);
+  outline-offset: 4px;
+}

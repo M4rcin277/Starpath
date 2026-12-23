@@ -56,3 +56,25 @@ export const activeGoals: SampleGoal[] = [
   { id: 1, title: 'Nauka FastAPI', done: 7, total: 12, color: '#8FB39A', note: 'Zdążysz 2 tygodnie przed terminem.' },
   { id: 2, title: 'Angielski B2', done: 3, total: 12, color: '#D08C8C', note: '15 minut dziennie i będziesz na czas.' },
 ]
+
+export type SampleIdea = {
+  id: number
+  title: string
+  note: string
+  folder: string | null
+  ageDays: number
+  priority: number | null
+  postponed: boolean
+}
+
+export const ideaFolders = ['Nauka', 'Projekty', 'Hobby', 'Życie']
+
+export const sampleIdeas: SampleIdea[] = [
+  { id: 1, title: 'Nagrywać filmy o programowaniu', note: 'Krótkie filmy o tym, czego się uczę. Może po każdym kroku z FastAPI?', folder: 'Projekty', ageDays: 3, priority: 4, postponed: false },
+  { id: 2, title: 'Bot na Discorda dla grupy', note: 'Przypomina o spotkaniach i zbiera linki z czatu.', folder: 'Projekty', ageDays: 2, priority: 2, postponed: false },
+  { id: 3, title: 'Blog o nauce FastAPI', note: 'Jeden wpis po każdym ukończonym etapie.', folder: 'Nauka', ageDays: 6, priority: 5, postponed: false },
+  { id: 4, title: 'Aplikacja do przepisów', note: 'Wpisujesz, co masz w lodówce, dostajesz przepis.', folder: 'Projekty', ageDays: 1, priority: null, postponed: false },
+  { id: 5, title: 'Wyjazd w Tatry zimą', note: 'Sprawdzić schroniska i terminy na luty.', folder: 'Życie', ageDays: 12, priority: 3, postponed: false },
+  { id: 6, title: 'Nauczyć się gitary', note: 'Czeka od października. Wracasz do niej czy odpuszczasz?', folder: 'Hobby', ageDays: 40, priority: 1, postponed: false },
+  { id: 7, title: 'Kurs fotografii', note: 'Odłożony na wiosnę.', folder: 'Hobby', ageDays: 55, priority: null, postponed: true },
+]
