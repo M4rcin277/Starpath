@@ -1,9 +1,17 @@
 :root {
-  --bg: #1e1b18;
+  --bg: #14121a;
   --text: #ede6d8;
+  --soft: #c9c0b1;
+  --dim: #b3aa9b;
+  --muted: #a69d8e;
   --accent: #e8a54b;
+  --star: #f2d9a6;
+  --line: rgba(237, 230, 216, 0.18);
+  --danger: #e9a9a0;
 
-  font-family: system-ui, sans-serif;
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--text);
   background-color: var(--bg);
 }
@@ -16,36 +24,27 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  /* Gwiazdy z pliku plus dwie delikatne poświaty: fioletowa u góry, niebieska na dole */
+  background:
+    url('/stars.svg') center / cover fixed,
+    radial-gradient(ellipse 55% 45% at 15% 20%, rgba(122, 94, 170, 0.16), transparent 70%) fixed,
+    radial-gradient(ellipse 45% 40% at 88% 85%, rgba(90, 130, 170, 0.1), transparent 70%) fixed,
+    var(--bg);
 }
 
 a {
   color: inherit;
 }
 
-.navbar {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1rem 2rem;
+button,
+input {
+  font: inherit;
 }
 
-.navbar-logo {
-  font-weight: 700;
-}
-
-.navbar a {
-  text-decoration: none;
-  opacity: 0.7;
-}
-
-.navbar a.active {
-  color: var(--accent);
-  opacity: 1;
-}
-
-.page {
-  padding: 1rem 2rem;
-  max-width: 48rem;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .page-header {

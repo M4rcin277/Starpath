@@ -5,7 +5,7 @@ function GoalPage() {
 
   return (
     <section>
-      <Link to="/goals">← Cele</Link>
+      <Link to="/goals">Cele</Link>
       <h1>Cel #{goalId}</h1>
       <p>Tu będą kroki celu i postęp.</p>
     </section>
