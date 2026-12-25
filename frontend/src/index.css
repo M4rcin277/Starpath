@@ -8,6 +8,9 @@
   --star: #f2d9a6;
   --line: rgba(237, 230, 216, 0.18);
   --danger: #e9a9a0;
+  /* Ciemnoszare tło ramek. Mocniejsza wersja dla tygodni innych niż bieżący */
+  --tile: rgba(40, 40, 42, 0.45);
+  --tile-strong: rgba(40, 40, 42, 0.75);
 
   font-family: 'Bricolage Grotesque Variable', sans-serif;
   font-size: 16px;

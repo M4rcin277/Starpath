@@ -1,0 +1,61 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 32px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Cyfry o równej szerokości, żeby strzałki nie skakały przy zmianie tygodnia */
+.range {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.arrow {
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.arrow:hover {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.unplanned {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 28px;
+  margin-top: 24px;
+}
+
+/* margin-left: auto spycha link na prawy koniec wiersza */
+.spread {
+  margin-left: auto;
+}

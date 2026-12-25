@@ -85,3 +85,37 @@ export const sampleIdeas: SampleIdea[] = [
   { id: 6, title: 'Nauczyć się gitary', note: 'Czeka od października. Wracasz do niej czy odpuszczasz?', folder: 'Hobby', ageDays: 40, priority: 1, postponed: false },
   { id: 7, title: 'Kurs fotografii', note: 'Odłożony na wiosnę.', folder: 'Hobby', ageDays: 55, priority: null, postponed: true },
 ]
+
+export type SampleWeekTask = {
+  id: number
+  title: string
+  minutes: number
+  color: string
+  // 0 = ten tydzień, 1 = następny, -1 = poprzedni
+  weekOffset: number
+  // 0 = poniedziałek … 6 = niedziela
+  weekday: number
+}
+
+const FASTAPI = '#8FB39A'
+const ENGLISH = '#D08C8C'
+
+export const weekTasks: SampleWeekTask[] = [
+  { id: 1, title: 'Routing', minutes: 20, color: FASTAPI, weekOffset: 0, weekday: 0 },
+  { id: 2, title: 'Modele Pydantic', minutes: 30, color: FASTAPI, weekOffset: 0, weekday: 1 },
+  { id: 3, title: 'Słówka: podróże', minutes: 15, color: ENGLISH, weekOffset: 0, weekday: 1 },
+  { id: 4, title: 'Testy w pytest', minutes: 45, color: FASTAPI, weekOffset: 0, weekday: 3 },
+  { id: 5, title: 'Logowanie z JWT', minutes: 60, color: FASTAPI, weekOffset: 0, weekday: 4 },
+  { id: 6, title: 'Migracje w Alembic', minutes: 40, color: FASTAPI, weekOffset: 1, weekday: 0 },
+  { id: 7, title: 'Słówka: praca', minutes: 15, color: ENGLISH, weekOffset: 1, weekday: 0 },
+  { id: 8, title: 'Docker Compose', minutes: 50, color: FASTAPI, weekOffset: 1, weekday: 1 },
+  { id: 9, title: 'Podcast w drodze', minutes: 20, color: ENGLISH, weekOffset: 1, weekday: 1 },
+  { id: 10, title: 'Testy logowania', minutes: 60, color: FASTAPI, weekOffset: 1, weekday: 2 },
+  { id: 11, title: 'Obsługa błędów', minutes: 45, color: FASTAPI, weekOffset: 1, weekday: 4 },
+]
+
+export const unplannedTasks: SampleWeekTask[] = [
+  { id: 20, title: 'README projektu', minutes: 30, color: FASTAPI, weekOffset: 0, weekday: 0 },
+  { id: 21, title: 'Rozmowa po angielsku', minutes: 45, color: ENGLISH, weekOffset: 0, weekday: 0 },
+  { id: 22, title: 'Konto na hostingu', minutes: 20, color: FASTAPI, weekOffset: 0, weekday: 0 },
+]
