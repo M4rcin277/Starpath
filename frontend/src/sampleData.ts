@@ -162,3 +162,67 @@ export const boardLinks: SampleBoardLink[] = [
   { id: 6, from: 4, to: 7 },
   { id: 7, from: 8, to: 9 },
 ]
+
+// Gwiazdozbiór celu: duża gwiazda to cel, małe wokół niej to jego zrobione kroki
+export type SampleConstellation = {
+  goalId: number
+  // Środek gwiazdozbioru na niebie w procentach: x od lewej, y od góry
+  x: number
+  y: number
+  // Ile kroków zrobiono dziś. Te gwiazdki są bursztynowe
+  todaySteps: number
+}
+
+export const skyConstellations: SampleConstellation[] = [
+  { goalId: 3, x: 14, y: 42, todaySteps: 0 },
+  { goalId: 1, x: 50, y: 40, todaySteps: 2 },
+  { goalId: 2, x: 84, y: 45, todaySteps: 0 },
+]
+
+export type SkyPeriod = {
+  id: string
+  label: string
+  // Ile godzin pracy w tym okresie i jak to opisać, np. „w tym tygodniu”
+  hours: number
+  since: string
+}
+
+export const skyPeriods: SkyPeriod[] = [
+  { id: 'week', label: 'Ten tydzień', hours: 9, since: 'w tym tygodniu' },
+  { id: 'month', label: 'Grudzień', hours: 21, since: 'w grudniu' },
+  { id: 'all', label: 'Od początku', hours: 43, since: 'od 1 listopada' },
+]
+
+// Seria dni z rzędu i najdłuższa seria w historii
+export const skyStreak = { current: 12, record: 21 }
+// Kiedy w obecnym tempie padnie następny kamień milowy
+export const skyMilestoneDate = '14 stycznia'
+// O ile procent średnio myliło się szacowanie czasu zadań
+export const skyEstimateError = { monthAgo: 30, now: 18 }
+
+// Godziny pracy w kolejnych tygodniach. Ostatni to bieżący
+export const skyWeeklyHours = [
+  { label: '9 lis', hours: 7 },
+  { label: '16 lis', hours: 8.5 },
+  { label: '23 lis', hours: 8 },
+  { label: '30 lis', hours: 9.5 },
+  { label: 'ten', hours: 9.7 },
+]
+
+// Ile kroków zrobiono o danej godzinie dnia (od 8:00 do 21:00)
+export const skyHourActivity = [
+  { hour: 8, steps: 6 },
+  { hour: 9, steps: 7 },
+  { hour: 10, steps: 6.5 },
+  { hour: 11, steps: 3 },
+  { hour: 12, steps: 1 },
+  { hour: 13, steps: 1.3 },
+  { hour: 14, steps: 1.7 },
+  { hour: 15, steps: 1.5 },
+  { hour: 16, steps: 1.1 },
+  { hour: 17, steps: 2.1 },
+  { hour: 18, steps: 1.9 },
+  { hour: 19, steps: 1.5 },
+  { hour: 20, steps: 0.9 },
+  { hour: 21, steps: 0.5 },
+]

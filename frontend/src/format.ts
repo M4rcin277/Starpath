@@ -53,3 +53,17 @@ function formatShortDate(date: Date): string {
 export function formatWeekRange(days: Date[]): string {
   return `${formatShortDate(days[0])} – ${formatShortDate(days[days.length - 1])}`
 }
+
+// Polska odmiana: forms to formy dla 1, 2–4 i 5+, np. ['cel', 'cele', 'celów']
+export function plural(count: number, forms: [string, string, string]): string {
+  if (count === 1) return `1 ${forms[0]}`
+  const lastDigit = count % 10
+  const isTeen = count % 100 >= 12 && count % 100 <= 14
+  if (lastDigit >= 2 && lastDigit <= 4 && !isTeen) return `${count} ${forms[1]}`
+  return `${count} ${forms[2]}`
+}
+
+// Np. 9.5 → „9,5 h”
+export function formatHours(hours: number): string {
+  return `${String(hours).replace('.', ',')} h`
+}

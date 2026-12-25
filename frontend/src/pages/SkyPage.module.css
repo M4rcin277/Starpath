@@ -1,0 +1,110 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Tytuł nieba po lewej, legenda po prawej */
+.skyHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.skyTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 300;
+}
+
+/* Niebo: gwiazdozbiory leżą w nim w miejscach podanych w procentach */
+.sky {
+  position: relative;
+  height: 320px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  font-size: 36px;
+  font-weight: 200;
+}
+
+.soft {
+  margin: 0;
+  color: var(--soft);
+}
+
+.periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.period {
+  min-height: 36px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.period:hover {
+  color: var(--text);
+}
+
+.active {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  color: var(--soft);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.today {
+  color: var(--accent);
+}
+
+/* Szerszy wykres tygodni po lewej, węższy wykres pory dnia po prawej */
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.note {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+@media (max-width: 900px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .title {
+    font-size: 30px;
+  }
+}

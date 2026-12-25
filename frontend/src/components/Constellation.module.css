@@ -1,0 +1,30 @@
+/* translate przesuwa element tak, żeby jego środek był w punkcie x, y */
+.step {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.goal {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -17px);
+}
+
+/* Poświata wokół ukończonego celu */
+.glow {
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.name {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--muted);
+}
