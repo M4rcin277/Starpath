@@ -119,3 +119,46 @@ export const unplannedTasks: SampleWeekTask[] = [
   { id: 21, title: 'Rozmowa po angielsku', minutes: 45, color: ENGLISH, weekOffset: 0, weekday: 0 },
   { id: 22, title: 'Konto na hostingu', minutes: 20, color: FASTAPI, weekOffset: 0, weekday: 0 },
 ]
+
+export type BoardCardType = 'goal' | 'step' | 'idea' | 'note'
+
+export type SampleBoardCard = {
+  id: number
+  type: BoardCardType
+  title: string
+  // Pozycja lewego górnego rogu kartki na tablicy, w pikselach
+  x: number
+  y: number
+  // Tylko cel ma swój kolor
+  color?: string
+  // Zrobiony krok dostaje gwiazdkę
+  done?: boolean
+}
+
+export type SampleBoardLink = {
+  id: number
+  from: number
+  to: number
+}
+
+export const boardCards: SampleBoardCard[] = [
+  { id: 1, type: 'goal', title: 'Nauka FastAPI', x: 440, y: 250, color: FASTAPI },
+  { id: 2, type: 'step', title: 'Modele Pydantic', x: 150, y: 50, done: true },
+  { id: 3, type: 'step', title: 'Testy w pytest', x: 150, y: 250 },
+  { id: 4, type: 'step', title: 'Logowanie z JWT', x: 750, y: 90 },
+  { id: 5, type: 'step', title: 'Docker Compose', x: 800, y: 400 },
+  { id: 6, type: 'idea', title: 'Blog o nauce FastAPI', x: 535, y: 440 },
+  { id: 7, type: 'note', title: 'Zapytać na Discordzie, jak testować JWT', x: 935, y: 230 },
+  { id: 8, type: 'goal', title: 'Angielski B2', x: 50, y: 480, color: ENGLISH },
+  { id: 9, type: 'step', title: 'Słówka: jedzenie', x: 340, y: 520, done: true },
+]
+
+export const boardLinks: SampleBoardLink[] = [
+  { id: 1, from: 1, to: 2 },
+  { id: 2, from: 1, to: 3 },
+  { id: 3, from: 1, to: 4 },
+  { id: 4, from: 1, to: 5 },
+  { id: 5, from: 1, to: 6 },
+  { id: 6, from: 4, to: 7 },
+  { id: 7, from: 8, to: 9 },
+]

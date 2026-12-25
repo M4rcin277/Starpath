@@ -1,0 +1,17 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Na wąskim ekranie tablicę przewija się w bok */
+.scroll {
+  overflow-x: auto;
+}
+
+/* position: relative sprawia, że left i top kartek liczą się od rogu tablicy */
+.board {
+  position: relative;
+  width: 1150px;
+  height: 620px;
+}
