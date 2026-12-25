@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import Layout from './components/Layout'
 import BoardPage from './pages/BoardPage'
+import FocusPage from './pages/FocusPage'
 import GoalPage from './pages/GoalPage'
 import GoalsPage from './pages/GoalsPage'
 import InboxPage from './pages/InboxPage'
@@ -13,6 +14,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Tryb skupienia bez menu, dlatego poza Layout */}
+        <Route path="focus" element={<FocusPage />} />
         <Route element={<Layout />}>
           <Route index element={<TodayPage />} />
           <Route path="inbox" element={<InboxPage />} />

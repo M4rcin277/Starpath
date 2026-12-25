@@ -1,4 +1,5 @@
 import { Moon } from 'lucide-react'
+import { Link } from 'react-router'
 import type { SampleStep } from '../sampleData'
 import Dot from './Dot'
 import Section from './Section'
@@ -25,7 +26,9 @@ function NowTask({ title, goal, until, timeLeft, elapsedPercent, steps }: NowTas
 
       <div className={styles.timer}>
         <span className={styles.time}>{timeLeft}</span>
-        <Moon className={styles.moon} size={30} fill="currentColor" aria-label="Tryb skupienia" />
+        <Link to="/focus" className={styles.moon} aria-label="Tryb skupienia">
+          <Moon size={30} fill="currentColor" />
+        </Link>
       </div>
       <div className={styles.track}>
         <div className={styles.fill} style={{ width: `${elapsedPercent}%` }} />

@@ -28,7 +28,12 @@
 }
 
 .moon {
+  display: flex;
   color: var(--accent);
+}
+
+.moon:hover {
+  color: var(--star);
 }
 
 /* Cienka linia pod licznikiem: ile czasu zadania już minęło */
