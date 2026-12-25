@@ -1,0 +1,16 @@
+.add {
+  min-height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.add:hover {
+  color: var(--accent);
+}
+
+.field {
+  width: 240px;
+}

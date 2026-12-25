@@ -1,0 +1,48 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  max-width: 780px;
+}
+
+/* Lista po lewej, panel wybranego pomysłu po prawej */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 340px);
+  gap: 40px 64px;
+  align-items: start;
+}
+
+.hint {
+  margin: 24px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.message {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lists {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}

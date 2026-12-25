@@ -1,0 +1,28 @@
+/* Pierścień i treść w środku leżą na sobie */
+.ring {
+  position: relative;
+  width: min(420px, 85vw);
+  aspect-ratio: 1;
+}
+
+/* Obrót o -90°, żeby wypełnianie zaczynało się na górze, a nie z prawej */
+.svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.track {
+  fill: none;
+  stroke: rgba(237, 230, 216, 0.12);
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}

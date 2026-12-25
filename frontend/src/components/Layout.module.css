@@ -1,0 +1,13 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 26px 56px 48px;
+}
+
+/* Na wąskim ekranie mniejsze marginesy */
+@media (max-width: 700px) {
+  .layout {
+    padding: 20px;
+  }
+}

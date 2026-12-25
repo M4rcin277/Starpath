@@ -1,0 +1,32 @@
+.picker {
+  display: flex;
+  gap: 6px;
+  max-width: 220px;
+}
+
+/* Przycisk jest wyższy niż kreska, żeby łatwo było w niego trafić */
+.bar {
+  flex: 1;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bar::after {
+  content: '';
+  display: block;
+  height: 6px;
+  transform: skewX(-35deg);
+  background-color: rgba(237, 230, 216, 0.16);
+}
+
+.bar:hover::after {
+  background-color: rgba(237, 230, 216, 0.35);
+}
+
+.on::after,
+.on:hover::after {
+  background-color: var(--accent);
+}

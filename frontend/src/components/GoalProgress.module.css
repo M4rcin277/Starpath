@@ -1,0 +1,16 @@
+.goal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.soft {
+  font-size: 15px;
+  color: var(--soft);
+}

@@ -1,0 +1,29 @@
+/* Słupki stoją obok siebie i są wyrównane do dołu */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bar {
+  background-color: #4a4552;
+}
+
+.highlight {
+  background-color: var(--accent);
+}
+
+.label {
+  min-height: 1.2em;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}

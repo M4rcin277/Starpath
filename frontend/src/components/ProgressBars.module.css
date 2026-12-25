@@ -1,0 +1,11 @@
+.bars {
+  display: flex;
+  gap: 6px;
+}
+
+.bar {
+  flex: 1;
+  height: 4px;
+  transform: skewX(-35deg);
+  background-color: rgba(237, 230, 216, 0.16);
+}

@@ -1,0 +1,13 @@
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.idea {
+  font-size: 15px;
+}
+
+.muted {
+  color: var(--muted);
+}

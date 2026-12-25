@@ -1,0 +1,78 @@
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Odstępy są zawsze, żeby tekst nie przesuwał się, gdy dzień dostaje szare tło */
+  padding: 18px 12px 16px;
+  border-top: 2px solid var(--line);
+}
+
+.date {
+  font-size: 26px;
+  font-weight: 300;
+}
+
+/* Dzisiejszy dzień w kolorze akcentu */
+.today,
+.today .name {
+  color: var(--accent);
+}
+
+.name {
+  font-size: 17px;
+  color: var(--soft);
+}
+
+.free {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.square {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+}
+
+.minutes {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Inny tydzień niż bieżący: ciemnoszara nakładka i bez kolorów */
+.dimmed {
+  filter: grayscale(1);
+}
+
+.dimmed .day {
+  background-color: var(--tile-strong);
+}
+
+/* Na wąskim ekranie dni jeden pod drugim */
+@media (max-width: 900px) {
+  .week {
+    grid-template-columns: 1fr;
+  }
+}
